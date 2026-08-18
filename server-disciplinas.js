@@ -5,12 +5,10 @@ app.use(express.json());
 let disciplinas = [];
 let id = 1;
 
-// GET /disciplinas -> listar todas
 app.get("/disciplinas", (req, res) => {
   res.json(disciplinas);
 });
 
-// GET /disciplinas/:id -> buscar por id
 app.get("/disciplinas/:id", (req, res) => {
   const disciplina = disciplinas.find(d => d.id == req.params.id);
   if (!disciplina) {
@@ -19,7 +17,6 @@ app.get("/disciplinas/:id", (req, res) => {
   res.json(disciplina);
 });
 
-// POST /disciplinas -> adicionar nova disciplina
 app.post("/disciplinas", (req, res) => {
   const { nome, professor, cargaHoraria } = req.body;
   if (!nome || !professor || !cargaHoraria) {
