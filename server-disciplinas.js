@@ -35,7 +35,6 @@ app.post("/disciplinas", (req, res) => {
   res.status(201).json(novaDisciplina);
 });
 
-// PUT /disciplinas/:id -> atualizar disciplina
 app.put("/disciplinas/:id", (req, res) => {
   const disciplina = disciplinas.find(d => d.id == req.params.id);
   if (!disciplina) {
@@ -48,7 +47,6 @@ app.put("/disciplinas/:id", (req, res) => {
   res.json(disciplina);
 });
 
-// DELETE /disciplinas/:id -> remover disciplina
 app.delete("/disciplinas/:id", (req, res) => {
   const index = disciplinas.findIndex(d => d.id == req.params.id);
   if (index === -1) {

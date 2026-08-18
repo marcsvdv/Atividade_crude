@@ -9,24 +9,20 @@ const produtos = [
   { id: 4, nome: "Monitor", preco: 1200 }
 ];
 
-// GET /produtos
 app.get("/produtos", (req, res) => {
   res.json(produtos);
 });
 
-// GET /caros -> preco > 1000
 app.get("/caros", (req, res) => {
   const caros = produtos.filter(p => p.preco > 1000);
   res.json(caros);
 });
 
-// GET /baratos -> preco < 200
 app.get("/baratos", (req, res) => {
   const baratos = produtos.filter(p => p.preco < 200);
   res.json(baratos);
 });
 
-// GET /produtos/:id
 app.get("/produtos/:id", (req, res) => {
   const produto = produtos.find(p => p.id == req.params.id);
   if (!produto) {

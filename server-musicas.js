@@ -9,18 +9,15 @@ const musicas = [
   { id: 4, titulo: "Backstage", artista: "Matuê", nota: 7 }
 ];
 
-// GET /musicas -> listar todas
 app.get("/musicas", (req, res) => {
   res.json(musicas);
 });
 
-// GET /top -> nota >= 9
 app.get("/top", (req, res) => {
   const top = musicas.filter(m => m.nota >= 9);
   res.json(top);
 });
 
-// GET /artista/:nome -> listar músicas daquele artista
 app.get("/artista/:nome", (req, res) => {
   const nome = req.params.nome.toLowerCase();
   const resultado = musicas.filter(m => m.artista.toLowerCase() === nome);
@@ -30,7 +27,6 @@ app.get("/artista/:nome", (req, res) => {
   res.json(resultado);
 });
 
-// GET /musicas/:id -> buscar por id
 app.get("/musicas/:id", (req, res) => {
   const musica = musicas.find(m => m.id == req.params.id);
   if (!musica) {

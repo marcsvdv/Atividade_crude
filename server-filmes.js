@@ -32,7 +32,6 @@ app.get("/filmes/ano/:ano", (req, res) => {
   res.json(resultado);
 });
 
-// GET /filmes/:id -> buscar por id
 app.get("/filmes/:id", (req, res) => {
   const filme = filmes.find(f => f.id == req.params.id);
   if (!filme) {
